@@ -339,6 +339,8 @@
       <button type="button" class="save-btn" id="savedListBtn" title="Open a search saved in this browser">Saved searches</button>
       <button type="button" class="save-btn" id="copyLinkBtn" title="Copy a link that opens this search">Copy link</button>
       <span class="saved-note" id="savedNote" role="status"></span>
+      <div class="hint ctrl-wide">Save search keeps a search and its results in this browser; Saved searches
+        opens them again. They stay on this computer only (Export / Import moves them); see Help, step 7.</div>
     </div>
   </div>
 
@@ -368,7 +370,7 @@
     </table>
   </div>
 
-  <footer>Sanjay review area. Generated 2026-12-09 09:04 via <code>scripts/build_advanced_search.py</code>.</footer>
+  <footer>Sanjay review area. Generated 2026-12-09 09:55 via <code>scripts/build_advanced_search.py</code>.</footer>
 </div>
 
 <div class="row-detail-overlay" id="searchModal" hidden>
@@ -404,7 +406,8 @@
     <button type="button" class="row-detail-close" id="savedClose" aria-label="Close">&times;</button>
     <h2 id="savedTitle">Saved searches</h2>
     <div class="hint">Kept in this browser on this computer only; clearing the browser&rsquo;s site data removes
-      them. Export writes them to a file that Import reads in another browser or computer.</div>
+      them. Export writes them to a file that Import reads in another browser or computer. Results are kept for
+      searches of up to 5,000 records; a larger one runs again when opened. Not available in a private window.</div>
     <div class="saved-list" id="savedList"></div>
     <div class="multi-actions">
       <button type="button" id="savedExport">Export</button>
@@ -507,7 +510,20 @@
       <li><b>Save search</b> keeps the search and its results (up to 5,000) in this browser, under a name you
         choose. <b>Saved searches</b> lists them: <b>Open</b> shows the results at once, without searching
         again. If a corpus has been updated since, it says so; search again for the current results.</li>
-      <li>Saved searches stay in this browser on this computer. <b>Export</b> and <b>Import</b> move them to another.</li>
+      <li>Saved searches stay in this browser on this computer. <b>Export</b> writes them to a file;
+        <b>Import</b> reads that file in another browser or on another computer.</li>
+      <li>Delete a saved search from the <b>Saved searches</b> list.</li>
+    </ul>
+    <p><b>Limits of saved searches</b></p>
+    <ul>
+      <li>They are not stored on this website: clearing this browser&rsquo;s site data, or a cleaner that does,
+        removes them. Export them now and then to keep a copy.</li>
+      <li>A private or incognito window cannot save searches (links still work there).</li>
+      <li>Results are kept for searches of up to 5,000 records. A larger search is saved without its results and
+        runs again when opened; so does one saved when the browser has no room left.</li>
+      <li>Saved results are as they were on the day you saved them. When a corpus has changed since, the
+        saved search says so; search again for the current results.</li>
+      <li>A search saved before its results finished loading keeps only what had arrived.</li>
     </ul>
     <h3>Examples</h3>
     <ul>
