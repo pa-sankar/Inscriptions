@@ -604,7 +604,7 @@
 
 <div class="source-notice" role="note" style="margin:1rem 0;padding:1rem 1.25rem;border:2px solid #b7791f;border-radius:6px;background:#fff4d6;color:#4a3500;font-size:1.1rem;line-height:1.5"><strong>Please verify before you quote.</strong> We make our best effort, using AI, to read (OCR) and translate these volumes and to carry details across related records so that the collection can be searched. Mistakes may still remain. Please check the actual inscription reference from the source directly before using the data from the site.</div>
 <div class="adv-search-note">Looking across more than one collection? <a href="AdvancedSearch.html">Advanced Search</a> searches every corpus on this site together, on one page.</div>
-<div class="generated">Generated 2026-12-26 19:31</div>
+<div class="generated" id="dataStamp" hidden></div>
 
 <div class="stats">31,542 entries; 14,134 matched to a record in SII, ARE or TAS.</div>
 <div class="legend"><strong>What these lists are</strong>: finding lists, one short entry per inscription, by district, taluk and village. Most entries are records another book holds, so this page is kept out of Advanced Search.<br><strong>Entry</strong>: the district and the list's own number (numbered afresh in each district).<br><strong>ARE No.</strong>: the Annual Report number the entry cites, as printed.<br><strong>Match</strong>: the same stone in SII or ARE, where the ARE number is shared and the place agrees, or in the Travancore Archaeological Series, where Poduval's entry shares its register number and T.A.S. volume; a click opens that record.<br><strong>Dynasty / King / Date</strong>: read from the entry's summary by rule ("of the Pāṇḍya king ...", "in the eleventh year", "Ś. 1472"); one spelling per house. Empty where the summary does not say; a house is never guessed from a king's title.</div>
@@ -1590,7 +1590,21 @@ async function fetchJson(url) {
   // (user saw SII's old "p17" pages after a rebuild, 2026-11-11).
   const resp = await fetch(url, {cache: 'no-cache'});
   if (!resp.ok) throw new Error('HTTP ' + resp.status + ' fetching ' + url);
+  if (url === DATA_URL) showDataStamp(resp.headers.get('Last-Modified'));
   return resp.json();
+}
+
+// "Data generated <time>": the data index's own time, from the server's Last-Modified (the
+// file's time on disk locally, its publish time on GitHub Pages), not written into the HTML,
+// so a rebuild with no data change leaves the page unchanged (user, 2026-12-30). IST, as the
+// builds are dated.
+function showDataStamp(lastModified) {
+  const el = document.getElementById('dataStamp');
+  const t = lastModified ? new Date(lastModified) : null;
+  if (!el || !t || isNaN(t)) return;
+  el.textContent = 'Data generated ' + t.toLocaleString('en-IN', {timeZone: 'Asia/Kolkata',
+    day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' IST';
+  el.hidden = false;
 }
 
 // Chunk cache (IndexedDB) -- see render_inscriptions_table's own

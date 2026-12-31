@@ -597,7 +597,7 @@
 <nav class="site-nav"><a href="index.html">Index</a><a href="Sources.html#mar">Sources</a><a href="AdvancedSearch.html">Advanced Search</a><a href="AtAGlance.html">At a Glance</a><a href="Topographical-Lists.html">Topographical Lists</a></nav>
 
 
-<div class="generated">Generated 2026-12-26 19:30</div>
+<div class="generated" id="dataStamp" hidden></div>
 
 <div class="stats">2875 records (1939 inscriptions, 936 report paragraphs) from 30 volume PDF(s) of the Annual Report of the Mysore Archaeological Department, 1901-1956. Other scans of the same years are listed in Sources and not parsed. First parse (2026-11-16), not yet checked against the scans.</div>
 <div class="legend"><strong>Inscription</strong> (reports 1923-1956): a numbered entry of the report's Inscriptions part, under its District and Taluk; click it for the text, transliteration and note. <strong>Report paragraph</strong> (reports 1901-1922): a numbered paragraph of Part II, "Progress of Archaeological Research", where those reports discuss the year's new inscriptions by dynasty and king.<br><strong>Remarks</strong>: the book's translation, or its note where it prints none; for a paragraph, the paragraph. Read by OCR (Surya); Kannada script lines are about 90% accurate, English near-exact.</div>
@@ -1583,7 +1583,21 @@ async function fetchJson(url) {
   // (user saw SII's old "p17" pages after a rebuild, 2026-11-11).
   const resp = await fetch(url, {cache: 'no-cache'});
   if (!resp.ok) throw new Error('HTTP ' + resp.status + ' fetching ' + url);
+  if (url === DATA_URL) showDataStamp(resp.headers.get('Last-Modified'));
   return resp.json();
+}
+
+// "Data generated <time>": the data index's own time, from the server's Last-Modified (the
+// file's time on disk locally, its publish time on GitHub Pages), not written into the HTML,
+// so a rebuild with no data change leaves the page unchanged (user, 2026-12-30). IST, as the
+// builds are dated.
+function showDataStamp(lastModified) {
+  const el = document.getElementById('dataStamp');
+  const t = lastModified ? new Date(lastModified) : null;
+  if (!el || !t || isNaN(t)) return;
+  el.textContent = 'Data generated ' + t.toLocaleString('en-IN', {timeZone: 'Asia/Kolkata',
+    day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' IST';
+  el.hidden = false;
 }
 
 // Chunk cache (IndexedDB) -- see render_inscriptions_table's own

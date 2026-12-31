@@ -591,7 +591,7 @@
 <nav class="site-nav"><a href="index.html">Index</a><a href="Sources.html#eil">Sources</a><a href="AdvancedSearch.html">Advanced Search</a><a href="AtAGlance.html">At a Glance</a><a href="Topographical-Lists.html">Topographical Lists</a></nav>
 
 
-<div class="generated">Generated 2026-12-26 19:29</div>
+<div class="generated" id="dataStamp" hidden></div>
 
 <div class="stats">5064 entries from 4 list(s) printed as appendices to Epigraphia Indica. Each entry summarises one inscription published elsewhere.</div>
 <div class="legend"><strong>Remarks</strong>: the entry as the list prints it: where it was published, the place and object, the king; the date lines quoted from the inscription; the compiler's notes.<br><strong>SII</strong>: an entry citing an SII record leads with it. <em>Possibly same as</em> where that record agrees on place, king or Śaka year; <em>Cites</em> where it was not checked as the same inscription.<br><strong>Date</strong>: the year as the list gives it (Ś. = Śaka), with the list's own marks.</div>
@@ -1577,7 +1577,21 @@ async function fetchJson(url) {
   // (user saw SII's old "p17" pages after a rebuild, 2026-11-11).
   const resp = await fetch(url, {cache: 'no-cache'});
   if (!resp.ok) throw new Error('HTTP ' + resp.status + ' fetching ' + url);
+  if (url === DATA_URL) showDataStamp(resp.headers.get('Last-Modified'));
   return resp.json();
+}
+
+// "Data generated <time>": the data index's own time, from the server's Last-Modified (the
+// file's time on disk locally, its publish time on GitHub Pages), not written into the HTML,
+// so a rebuild with no data change leaves the page unchanged (user, 2026-12-30). IST, as the
+// builds are dated.
+function showDataStamp(lastModified) {
+  const el = document.getElementById('dataStamp');
+  const t = lastModified ? new Date(lastModified) : null;
+  if (!el || !t || isNaN(t)) return;
+  el.textContent = 'Data generated ' + t.toLocaleString('en-IN', {timeZone: 'Asia/Kolkata',
+    day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' IST';
+  el.hidden = false;
 }
 
 // Chunk cache (IndexedDB) -- see render_inscriptions_table's own
